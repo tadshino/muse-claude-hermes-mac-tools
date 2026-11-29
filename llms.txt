@@ -1,0 +1,22 @@
+# muse-claude-hermes-mac-tools
+
+> Tools and agent skills for building your own AI staff with Muse, Claude, Hermes Agent and a Mac (Apple fm on-device AI). Born from real work on free tiers; accompanies the note series "Muse × Hermes × Mac".
+
+## Docs
+
+- [README (Japanese)](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/README.md): Overview, goal-to-tool index, contents
+- [README (English)](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/README.en.md): English overview
+- [Guide for AI agents](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/AGENTS.md): How agents should take and use this repository, safety notes
+- [Machine-readable catalog](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/catalog.json): Every tool and skill with bilingual descriptions, paths and requirements
+
+## Tools
+
+- [fm-tools](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/fm-tools/README.md): fm_search (web search + Apple fm summarisation) and fm_digest (long-text map-reduce compression), running entirely on a Mac
+
+## Skills
+
+- [line_mac_posting](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/line_mac_posting/SKILL.md): Post to LINE for Mac remotely over SSH, avoiding minimized-window, clipboard-encoding and send-key traps
+- [hermes_paid_gemini_cdp](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/hermes_paid_gemini_cdp/SKILL.md): Use a paid Gemini web-UI quota through Hermes via a dedicated real Chrome profile over CDP
+- [mac_high_load_ssh_triage](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/mac_high_load_ssh_triage/SKILL.md): Diagnose load-induced SSH drops and stalled Hermes sessions on a Mac
+- [verify_subordinate_ai_output](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/verify_subordinate_ai_output/SKILL.md): Verify subordinate AI drafts, code and research against original sources before use
+- [pin_free_gateway_model](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/pin_free_gateway_model/SKILL.md): Pin a fixed, tested model on a free LLM gateway instead of trusting automatic selection
