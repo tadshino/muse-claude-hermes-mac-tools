@@ -19,6 +19,10 @@ This repository accompanies the Japanese note series "[Muse × Hermes × Mac —
 | Verify a subordinate AI's draft/code/research before publishing it | [Skill: verify_subordinate_ai_output](skills/verify_subordinate_ai_output/SKILL.md) |
 | Stop a free LLM gateway's automatic model selection from ruining a result | [Skill: pin_free_gateway_model](skills/pin_free_gateway_model/SKILL.md) |
 | Post reliably to LINE for Mac from a remote machine | [Skill: line_mac_posting](skills/line_mac_posting/SKILL.md) (posting kit itself planned for a follow-up release) |
+| Verify an agent improvement (prompt/skill change) by comparison runs, not by impression, before adopting it | [Skill: harness-tuning](skills/harness-tuning/SKILL.md) |
+| Trial-run untrusted code or skills in a disposable, network-off Linux | [unkernel-sandbox](sandbox-tools/unkernel-sandbox/) |
+| Aggregate which models Hermes actually used, and how much, from its log | [hermes_usage](hermes-ops/) |
+| See the whole set (platform, gateways, verification, isolation, media, ops) at a glance | [STACK.md (stack overview)](STACK.md) |
 
 ## Contents
 
@@ -28,7 +32,16 @@ This repository accompanies the Japanese note series "[Muse × Hermes × Mac —
 - See [fm-tools/README.md](fm-tools/README.md)
 
 ### skills/ — Agent skills in SKILL.md format
-Procedures written so that AI agents (Muse, Claude Code, Hermes Agent, and others) can read and follow them directly; humans can use them as runbooks too. See [catalog.json](catalog.json) for the full list of five skills.
+Procedures written so that AI agents (Muse, Claude Code, Hermes Agent, and others) can read and follow them directly; humans can use them as runbooks too. See [catalog.json](catalog.json) for the full list of six skills. The newest, `harness-tuning`, verifies harness changes (prompts, skills, scripts) with before/after comparison runs on fixed probe tasks; its provenance and attribution are in the ATTRIBUTION.md next to it.
+
+### sandbox-tools/ — Isolation tools
+- `unkernel-sandbox/` — A wrapper (`run_sandbox.sh`) and field notes for running unkernel (a real Linux kernel compiled to WebAssembly) as a disposable sandbox: networking off, one exchange folder mounted, no persistent disk. The unkernel body is not included; get it from upstream.
+
+### hermes-ops/ — Hermes operations utilities
+- `hermes_usage.py` — Aggregates API-call usage per model and provider from Hermes Agent's agent.log.
+
+### catalog/ — Third-party software catalog (links + field notes)
+Third-party software used in this stack (Hermes Agent, FreeLLMAPI, SkillSpector, unkernel, VOICEVOX, and more) is not redistributed. [STACK.md](STACK.md) maps the whole stack; per-item field notes live in [catalog/](catalog/) and as `type: "external"` entries in [catalog.json](catalog.json), each linking to the official upstream.
 
 ## For AI agents
 

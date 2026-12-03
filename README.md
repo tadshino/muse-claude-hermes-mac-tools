@@ -19,6 +19,10 @@ note連載「[Muse × Hermes × Mac — 無料枠で『自分のAIスタッフ�
 | 部下AI（サブエージェント）の成果物を公開前に検証したい | [スキル: verify_subordinate_ai_output](skills/verify_subordinate_ai_output/SKILL.md) |
 | 無料LLMゲートウェイでモデルの自動選択に失敗させたくない | [スキル: pin_free_gateway_model](skills/pin_free_gateway_model/SKILL.md) |
 | LINE for Macへ遠隔で確実に投稿したい | [スキル: line_mac_posting](skills/line_mac_posting/SKILL.md)（投稿キット本体は第2弾で公開予定） |
+| エージェントの改善（プロンプトやスキルの変更）を、印象でなく対照実行で確かめてから採用したい | [スキル: harness-tuning](skills/harness-tuning/SKILL.md) |
+| 信頼できないコードやスキルを、ネットワーク無効の使い捨てLinuxで試走させたい | [unkernel-sandbox](sandbox-tools/unkernel-sandbox/) |
+| Hermesが実際にどのモデルをどれだけ使ったか、ログから集計したい | [hermes_usage](hermes-ops/) |
+| このセット全体（土台・ゲートウェイ・検証・隔離・制作・運用）の構成を見たい | [STACK.md（便利セット構成案内）](STACK.md) |
 
 ## 収録物
 
@@ -28,7 +32,16 @@ note連載「[Muse × Hermes × Mac — 無料枠で『自分のAIスタッフ�
 - 詳しくは [fm-tools/README.md](fm-tools/README.md)
 
 ### skills/ — AIエージェント向けスキル文書（SKILL.md形式）
-各社のAIエージェント（Muse、Claude Code、Hermes Agent 等）がそのまま読んで使える手順書です。人間が読んでも手順書として使えます。全5本の一覧は [catalog.json](catalog.json) を参照してください。
+各社のAIエージェント（Muse、Claude Code、Hermes Agent 等）がそのまま読んで使える手順書です。人間が読んでも手順書として使えます。全6本の一覧は [catalog.json](catalog.json) を参照してください。今回追加の `harness-tuning` は、ハーネス（プロンプト／スキル／スクリプト等）の変更を固定タスクでの変更前後対照実行で検証する手順書で、出自と帰属は同フォルダの ATTRIBUTION.md にあります。
+
+### sandbox-tools/ — 隔離実行のための道具
+- `unkernel-sandbox/` — WebAssembly化された本物のLinux（unkernel）を、ネットワーク無効＋マウント限定＋使い捨てで試走させるラッパー `run_sandbox.sh` と運用ノート。unkernel本体は含みません（入手は上流から）。
+
+### hermes-ops/ — Hermes運用の小物
+- `hermes_usage.py` — Hermes Agent の agent.log から、APIコール使用量をモデル別・プロバイダ別に集計するスクリプト。
+
+### catalog/ — 第三者ソフトのカタログ（リンク＋実測ノート）
+このセットで使っている第三者ソフト（Hermes Agent、FreeLLMAPI、SkillSpector、unkernel、VOICEVOX 等）は、本体を再配布せず、公式リンクと私たちの実測・導入ノートで案内しています。全体像は [STACK.md](STACK.md)、項目ごとのノートは [catalog/](catalog/) と [catalog.json](catalog.json)（`type: "external"` の項目）を参照してください。
 
 ## AIエージェントの方へ
 

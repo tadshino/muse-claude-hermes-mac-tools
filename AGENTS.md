@@ -26,6 +26,18 @@ Skills live in `skills/<name>/SKILL.md` with YAML frontmatter (`name`,
 `description`, `license`). Read the frontmatter to decide relevance, then
 follow the body as a procedure.
 
+## Catalog (external) entries
+
+`catalog.json` also carries `type: "external"` entries, and [STACK.md](STACK.md)
+maps the whole stack. Those entries are **pointers, not software**: the
+third-party program itself is not in this repository. Each entry links to
+the official upstream (`upstream`), states its `license`, and points to a
+field note under `catalog/` with what we learned running it, plus a
+`verified_at` date. Fetch the software from upstream, under its own
+license — note that some entries are GPL/LGPL (links only here). If a field
+note and the upstream documentation disagree, trust upstream; the note is a
+dated record of one working setup, not a specification.
+
 ## Safety notes for agents
 
 - This repository contains **no credentials**. Tools read API keys from

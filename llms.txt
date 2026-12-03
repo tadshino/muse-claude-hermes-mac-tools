@@ -8,10 +8,13 @@
 - [README (English)](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/README.en.md): English overview
 - [Guide for AI agents](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/AGENTS.md): How agents should take and use this repository, safety notes
 - [Machine-readable catalog](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/catalog.json): Every tool and skill with bilingual descriptions, paths and requirements
+- [Stack overview (STACK.md)](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/STACK.md): The whole "AI staff stack" — original tools in this repo plus a catalog of third-party software (links and field notes, no redistribution)
 
 ## Tools
 
 - [fm-tools](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/fm-tools/README.md): fm_search (web search + Apple fm summarisation) and fm_digest (long-text map-reduce compression), running entirely on a Mac
+- [unkernel-sandbox](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/sandbox-tools/unkernel-sandbox/README.md): Run unkernel (real Linux in WebAssembly) as a disposable sandbox — networking off, one exchange folder, no persistent disk; includes the JSPI workaround
+- [hermes-ops](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/hermes-ops/README.md): hermes_usage.py aggregates Hermes Agent's per-model API usage from agent.log
 
 ## Skills
 
@@ -20,3 +23,15 @@
 - [mac_high_load_ssh_triage](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/mac_high_load_ssh_triage/SKILL.md): Diagnose load-induced SSH drops and stalled Hermes sessions on a Mac
 - [verify_subordinate_ai_output](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/verify_subordinate_ai_output/SKILL.md): Verify subordinate AI drafts, code and research against original sources before use
 - [pin_free_gateway_model](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/pin_free_gateway_model/SKILL.md): Pin a fixed, tested model on a free LLM gateway instead of trusting automatic selection
+- [harness-tuning](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/harness-tuning/SKILL.md): Improve an agent's harness (prompts, skills, scripts) only after before/after comparison runs on fixed probe tasks; adapted from Harness² concepts, with guardrails excluded and human approval before applying (see ATTRIBUTION.md in the same folder)
+
+## Catalog (third-party software: links + field notes, not redistributed)
+
+- [Hermes Agent](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/catalog/hermes-agent.md): The resident agent platform this stack stands on (Nous Research, MIT) — field notes on fallback limits and session/model behaviour
+- [FreeLLMAPI](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/catalog/freellmapi.md): Self-hosted free-LLM gateway (MIT) — pin models, never trust auto-selection; slug traps included
+- [OmniRoute](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/catalog/omniroute.md): Free LLM gateway (MIT) — head-to-head comparison notes against FreeLLMAPI
+- [SkillSpector](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/catalog/skillspector.md): NVIDIA's pre-install skill scanner (Apache-2.0) — how to read scores and triage false positives
+- [HyperFrames](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/catalog/hyperframes.md): HTML/CSS video generation (Apache-2.0) — install notes, including disabling telemetry instructions inside the skills
+- [VOICEVOX](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/catalog/voicevox.md): Japanese TTS engine (LGPL-3.0, per-character terms) — run on demand as a local HTTP API; check character terms before public use
+- [unkernel](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/catalog/unkernel.md): Real Linux kernel in WebAssembly (MIT AND GPL-2.0-only) — JSPI and default-networking traps; our wrapper is under sandbox-tools/
+- [Harness²](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/catalog/harness2.md): Google Research's harness-improvement framework (Apache-2.0) — not adopted as software; conceptual source of the harness-tuning skill, with the reasons recorded
