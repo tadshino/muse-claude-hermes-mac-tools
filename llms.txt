@@ -23,6 +23,7 @@
 - [mac_high_load_ssh_triage](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/mac_high_load_ssh_triage/SKILL.md): Diagnose load-induced SSH drops and stalled Hermes sessions on a Mac
 - [verify_subordinate_ai_output](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/verify_subordinate_ai_output/SKILL.md): Verify subordinate AI drafts, code and research against original sources before use
 - [pin_free_gateway_model](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/pin_free_gateway_model/SKILL.md): Pin a fixed, tested model on a free LLM gateway instead of trusting automatic selection
+- [free-model-rotation](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/free-model-rotation/SKILL.md): Keep free LLM routes healthy — pinned usage order, a fixed 3-task weekly micro-benchmark, failure-driven swap rules, and a bounded monthly survey for new free models (v0.1.0)
 - [harness-tuning](https://github.com/tadshino/muse-claude-hermes-mac-tools/blob/main/skills/harness-tuning/SKILL.md): Improve an agent's harness (prompts, skills, scripts) only after before/after comparison runs on fixed probe tasks; adapted from Harness² concepts, with guardrails excluded and human approval before applying (see ATTRIBUTION.md in the same folder)
 
 ## Catalog (third-party software: links + field notes, not redistributed)

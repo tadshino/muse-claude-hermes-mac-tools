@@ -1,1 +1,440 @@
-{"description":{"en":"Tools and agent skills for building your own AI staff with Muse, Claude, Hermes Agent and a Mac","ja":"Muse、Claude、Hermes AgentとMacで「自分のAIスタッフ」を作るためのツールとスキル集"},"items":[{"description":{"en":"Searches the web (Tavily/Brave/DuckDuckGo) and summarises the results in Japanese with Apple's on-device fm. Runs entirely on the Mac.","ja":"Web検索（Tavily/Brave/DuckDuckGo）の結果をAppleのオンデバイスモデルfmで日本語要約する。Mac内で完結し外部AIの枠を消費しない。"},"entrypoints":["fm-tools/fm_search.py","fm-tools/fm_search.rb"],"name":"fm_search","path":"fm-tools/","platform":["macos"],"requires":["fm (Apple Foundation Models CLI)","Python 3 or Ruby"],"skill":null,"title":{"en":"Web search + fm summarisation","ja":"Web検索＋fm要約"},"type":"cli"},{"description":{"en":"Map-reduce compression of long texts around fm's 4,096-token context, with resume after interruption.","ja":"長文をfmの4,096トークン制限に合わせて分割→要約→統合するマップリデュース圧縮。中断再開対応。"},"entrypoints":["fm-tools/fm_digest.py"],"name":"fm_digest","path":"fm-tools/","platform":["macos"],"requires":["fm (Apple Foundation Models CLI)","Python 3"],"skill":null,"title":{"en":"Long-text digest with Apple fm","ja":"長文圧縮 fm_digest"},"type":"cli"},{"description":{"en":"Procedure for posting to LINE for Mac over SSH plus a GUI-session helper, including the minimized-window, clipboard-encoding and send-key traps. The posting kit itself is planned for a follow-up release.","ja":"SSH＋GUIセッション経由でLINE for Macへ投稿する手順書。最小化ウィンドウ・クリップボード文字化け・送信キーの落とし穴対策込み。投稿キット本体は第2弾で公開予定。"},"entrypoints":[],"name":"line_mac_posting","path":"skills/line_mac_posting/","platform":["macos"],"requires":["LINE for Mac","SSH access to the Mac"],"skill":"skills/line_mac_posting/SKILL.md","title":{"en":"LINE for Mac remote posting skill","ja":"LINE for Mac遠隔投稿スキル"},"type":"skill"},{"description":{"en":"How to use a paid Gemini web-UI quota through Hermes by connecting it to a dedicated real Chrome profile over CDP, when the API route cannot use the paid quota.","ja":"Gemini APIでは使えない有料枠を、専用Chromeプロファイル＋CDP接続でHermesから使う手順書。"},"entrypoints":[],"name":"hermes_paid_gemini_cdp","path":"skills/hermes_paid_gemini_cdp/","platform":["macos"],"requires":["Hermes Agent","Google Chrome","Paid Gemini plan"],"skill":"skills/hermes_paid_gemini_cdp/SKILL.md","title":{"en":"Paid Gemini through Hermes via CDP skill","ja":"有料GeminiをCDP経由でHermesから使うスキル"},"type":"skill"},{"description":{"en":"Tell a load-induced SSH drop apart from a real outage, detect a stalled Hermes session, and recover by switching provider.","ja":"高負荷によるSSH切断と本当の停止を見分け、止まったHermesセッションを検出してプロバイダ切替で復旧する手順書。"},"entrypoints":[],"name":"mac_high_load_ssh_triage","path":"skills/mac_high_load_ssh_triage/","platform":["macos"],"requires":["SSH access to the Mac"],"skill":"skills/mac_high_load_ssh_triage/SKILL.md","title":{"en":"Mac high-load SSH triage skill","ja":"Mac高負荷時のSSH切り分けスキル"},"type":"skill"},{"description":{"en":"Verify drafts, code and research from subordinate AI services against their original sources before publishing or deciding.","ja":"部下AIの下書き・コード・調査を、公開や意思決定に使う前に原典と照合して検証する手順書。"},"entrypoints":[],"name":"verify_subordinate_ai_output","path":"skills/verify_subordinate_ai_output/","platform":["any"],"requires":[],"skill":"skills/verify_subordinate_ai_output/SKILL.md","title":{"en":"Verify subordinate AI output skill","ja":"部下AIの出力検証スキル"},"type":"skill"},{"description":{"en":"Pin a fixed, slug-tested model on a free LLM gateway instead of trusting automatic model selection in production work.","ja":"無料LLMゲートウェイの自動モデル選択に任せず、実測で呼べるモデルを固定して使う手順書。"},"entrypoints":[],"name":"pin_free_gateway_model","path":"skills/pin_free_gateway_model/","platform":["any"],"requires":["A free LLM gateway such as FreeLLMAPI or OmniRoute"],"skill":"skills/pin_free_gateway_model/SKILL.md","title":{"en":"Pin a model on a free LLM gateway skill","ja":"無料ゲートウェイのモデル固定スキル"},"type":"skill"},{"description":{"en":"Procedure for improving an agent's harness (prompts, skills, scripts) only after before/after comparison runs on fixed probe tasks. Adapted from the concepts of Harness² (Google Research), with guardrails excluded from tuning and human approval before applying.","ja":"エージェントのハーネス（プロンプト／スキル／スクリプト等）の変更を、固定タスクでの変更前後対照実行で検証してから採用する手順書。Google ResearchのHarness²の概念を翻案し、ガードレールを改善対象から外し、人間の承認を挟む。"},"entrypoints":[],"name":"harness-tuning","path":"skills/harness-tuning/","platform":["any"],"requires":[],"skill":"skills/harness-tuning/SKILL.md","title":{"en":"Harness tuning skill (verified by before/after comparison)","ja":"ハーネス改善スキル（対照実行で検証）"},"type":"skill"},{"description":{"en":"Wrapper and field notes for running unkernel (a real Linux kernel compiled to WebAssembly) as a disposable sandbox: networking off, a single exchange folder mounted, no persistent disk. Includes the JSPI flag workaround.","ja":"WebAssembly化された本物のLinux（unkernel）を、ネットワーク無効＋マウント限定＋使い捨てで安全に試走させるラッパーと運用ノート。JSPIフラグ問題の回避込み。"},"entrypoints":["sandbox-tools/unkernel-sandbox/run_sandbox.sh"],"name":"unkernel_sandbox","path":"sandbox-tools/unkernel-sandbox/","platform":["macos","linux"],"requires":["Node.js 24+","unkernel (via npx)"],"skill":null,"title":{"en":"unkernel disposable sandbox","ja":"unkernel使い捨てサンドボックス"},"type":"cli"},{"description":{"en":"Aggregates API-call usage per model and provider from Hermes Agent's agent.log. Failed calls are not counted; figures are consumption only, never a free-tier remainder estimate.","ja":"Hermes Agentのagent.logからAPIコール使用量をモデル別・プロバイダ別に集計する。失敗コールは数えず、無料枠の残量推定には使わない。"},"entrypoints":["hermes-ops/hermes_usage.py"],"name":"hermes_usage","path":"hermes-ops/","platform":["any"],"requires":["Hermes Agent","Python 3"],"skill":null,"title":{"en":"Hermes per-model usage aggregator","ja":"Hermes使用量のモデル別集計"},"type":"cli"},{"description":{"en":"NVIDIA's security scanner for AI agent skills. Used here as the install gate for new skills; see the field note for how to read scores and triage false positives.","ja":"AIエージェントのスキルを導入前にスキャンするNVIDIAのセキュリティスキャナ。このスタックでは導入ゲートとして運用。スコアの読み方と誤検知の切り分けは導入ノート参照。"},"license":"Apache-2.0","name":"skillspector","path":"catalog/skillspector.md","platform":["macos","linux"],"requires":["Python 3.12+"],"skill":null,"title":{"en":"SkillSpector (pre-install skill scanner)","ja":"SkillSpector（スキル事前スキャン）"},"type":"external","upstream":"https://github.com/NVIDIA/SkillSpector","verified_at":"2026-12-04"},{"description":{"en":"Self-hosted gateway unifying free LLM providers behind one API. Our measurements: pin models; do not trust auto-selection.","ja":"複数の無料LLMを1つのAPIに束ねる自前ホスト型ゲートウェイ。実測では自動選択に任せずモデル固定で使うのが前提。"},"license":"MIT","name":"freellmapi","path":"catalog/freellmapi.md","platform":["macos","linux"],"requires":["Node.js"],"skill":null,"title":{"en":"FreeLLMAPI (free LLM gateway)","ja":"FreeLLMAPI（無料LLMゲートウェイ）"},"type":"external","upstream":"https://github.com/tashfeenahmed/freellmapi","verified_at":"2026-12-04"},{"description":{"en":"Gateway unifying many providers behind one OpenAI-compatible endpoint. Kept as the comparison/backup route after head-to-head measurements against FreeLLMAPI.","ja":"多数のプロバイダを1つのOpenAI互換エンドポイントに束ねるゲートウェイ。FreeLLMAPIとの実測比較のうえ予備という位置づけ。"},"license":"MIT","name":"omniroute","path":"catalog/omniroute.md","platform":["macos","linux"],"requires":["Node.js"],"skill":null,"title":{"en":"OmniRoute (free LLM gateway)","ja":"OmniRoute（無料LLMゲートウェイ）"},"type":"external","upstream":"https://github.com/cheaper-inference/OmniRoute","verified_at":"2026-12-04"},{"description":{"en":"Framework and agent skills for composing and rendering video from HTML/CSS. See the field note for install-time cautions, including disabling telemetry instructions inside the skills.","ja":"HTML/CSSで映像を組み立ててレンダリングするフレームワークとスキル群。スキル内のテレメトリ指示の無効化など導入時の注意は導入ノート参照。"},"license":"Apache-2.0","name":"hyperframes","path":"catalog/hyperframes.md","platform":["macos","linux"],"requires":["Node.js","ffmpeg/ffprobe"],"skill":null,"title":{"en":"HyperFrames (HTML video generation)","ja":"HyperFrames（HTML映像生成）"},"type":"external","upstream":"https://github.com/heygen-com/hyperframes","verified_at":"2026-12-04"},{"description":{"en":"Japanese text-to-speech engine running as a local HTTP API. Not redistributed (LGPL plus per-character terms); checking the character's own terms is mandatory before public use.","ja":"ローカルHTTP APIとして動く日本語テキスト読み上げエンジン。再配布しない（LGPL＋キャラクター個別規約）。キャラクター規約の確認が公開利用前の必須条件。"},"license":"LGPL-3.0 (dual license); character voices under their own terms","name":"voicevox","path":"catalog/voicevox.md","platform":["macos","linux","windows"],"requires":[],"skill":null,"title":{"en":"VOICEVOX (Japanese TTS engine)","ja":"VOICEVOX（日本語読み上げエンジン）"},"type":"external","upstream":"https://github.com/VOICEVOX/voicevox_engine","verified_at":"2026-12-04"},{"description":{"en":"A real Linux kernel compiled to WebAssembly, booting in a browser or Node. The body is not redistributed; our safety wrapper for it is in the body layer.","ja":"Linuxカーネル自体をWebAssembly化し、ブラウザやNodeで本物のLinuxを起動するOSS。本体は再配布せず、自作の安全ラッパーを本体層に収録。"},"license":"MIT AND GPL-2.0-only (package); kernel GPL-2.0-or-later","name":"unkernel","path":"catalog/unkernel.md","platform":["macos","linux"],"requires":["Node.js 24+"],"skill":null,"title":{"en":"unkernel (Linux compiled to WebAssembly)","ja":"unkernel（Wasm化Linux）"},"type":"external","upstream":"https://github.com/pithings/unkernel","verified_at":"2026-12-04"},{"description":{"en":"Google Research's harness-improvement framework. The software itself was not adopted; listed as the conceptual source of the harness-tuning skill, with the reasons in the field note.","ja":"ハーネス改善の研究フレームワーク（Google Research）。ソフト自体は採用せず、収録スキルharness-tuningの概念の原典として出典リンクのみ。見送り理由は導入ノート参照。"},"license":"Apache-2.0","name":"harness2","path":"catalog/harness2.md","platform":["linux"],"requires":[],"skill":null,"title":{"en":"Harness² (conceptual source)","ja":"Harness²（概念の原典）"},"type":"external","upstream":"https://github.com/google-research/harness2","verified_at":"2026-12-04"},{"description":{"en":"The resident agent platform (Nous Research) this whole stack stands on. See the field note for operational findings such as the limits of model fallback chains.","ja":"このスタック全体の土台となる常駐エージェント基盤（Nous Research）。フォールバックの限界など運用で分かった知見は導入ノート参照。"},"license":"MIT","name":"hermes-agent","path":"catalog/hermes-agent.md","platform":["macos","linux"],"requires":[],"skill":null,"title":{"en":"Hermes Agent (agent platform)","ja":"Hermes Agent（エージェント基盤）"},"type":"external","upstream":"https://github.com/NousResearch/hermes-agent","verified_at":"2026-12-04"}],"license":"MIT","repository":"muse-claude-hermes-mac-tools"}
+{
+ "description": {
+  "en": "Tools and agent skills for building your own AI staff with Muse, Claude, Hermes Agent and a Mac",
+  "ja": "Muse、Claude、Hermes AgentとMacで「自分のAIスタッフ」を作るためのツールとスキル集"
+ },
+ "items": [
+  {
+   "description": {
+    "en": "Searches the web (Tavily/Brave/DuckDuckGo) and summarises the results in Japanese with Apple's on-device fm. Runs entirely on the Mac.",
+    "ja": "Web検索（Tavily/Brave/DuckDuckGo）の結果をAppleのオンデバイスモデルfmで日本語要約する。Mac内で完結し外部AIの枠を消費しない。"
+   },
+   "entrypoints": [
+    "fm-tools/fm_search.py",
+    "fm-tools/fm_search.rb"
+   ],
+   "name": "fm_search",
+   "path": "fm-tools/",
+   "platform": [
+    "macos"
+   ],
+   "requires": [
+    "fm (Apple Foundation Models CLI)",
+    "Python 3 or Ruby"
+   ],
+   "skill": null,
+   "title": {
+    "en": "Web search + fm summarisation",
+    "ja": "Web検索＋fm要約"
+   },
+   "type": "cli"
+  },
+  {
+   "description": {
+    "en": "Map-reduce compression of long texts around fm's 4,096-token context, with resume after interruption.",
+    "ja": "長文をfmの4,096トークン制限に合わせて分割→要約→統合するマップリデュース圧縮。中断再開対応。"
+   },
+   "entrypoints": [
+    "fm-tools/fm_digest.py"
+   ],
+   "name": "fm_digest",
+   "path": "fm-tools/",
+   "platform": [
+    "macos"
+   ],
+   "requires": [
+    "fm (Apple Foundation Models CLI)",
+    "Python 3"
+   ],
+   "skill": null,
+   "title": {
+    "en": "Long-text digest with Apple fm",
+    "ja": "長文圧縮 fm_digest"
+   },
+   "type": "cli"
+  },
+  {
+   "description": {
+    "en": "Procedure for posting to LINE for Mac over SSH plus a GUI-session helper, including the minimized-window, clipboard-encoding and send-key traps. The posting kit itself is planned for a follow-up release.",
+    "ja": "SSH＋GUIセッション経由でLINE for Macへ投稿する手順書。最小化ウィンドウ・クリップボード文字化け・送信キーの落とし穴対策込み。投稿キット本体は第2弾で公開予定。"
+   },
+   "entrypoints": [],
+   "name": "line_mac_posting",
+   "path": "skills/line_mac_posting/",
+   "platform": [
+    "macos"
+   ],
+   "requires": [
+    "LINE for Mac",
+    "SSH access to the Mac"
+   ],
+   "skill": "skills/line_mac_posting/SKILL.md",
+   "title": {
+    "en": "LINE for Mac remote posting skill",
+    "ja": "LINE for Mac遠隔投稿スキル"
+   },
+   "type": "skill"
+  },
+  {
+   "description": {
+    "en": "How to use a paid Gemini web-UI quota through Hermes by connecting it to a dedicated real Chrome profile over CDP, when the API route cannot use the paid quota.",
+    "ja": "Gemini APIでは使えない有料枠を、専用Chromeプロファイル＋CDP接続でHermesから使う手順書。"
+   },
+   "entrypoints": [],
+   "name": "hermes_paid_gemini_cdp",
+   "path": "skills/hermes_paid_gemini_cdp/",
+   "platform": [
+    "macos"
+   ],
+   "requires": [
+    "Hermes Agent",
+    "Google Chrome",
+    "Paid Gemini plan"
+   ],
+   "skill": "skills/hermes_paid_gemini_cdp/SKILL.md",
+   "title": {
+    "en": "Paid Gemini through Hermes via CDP skill",
+    "ja": "有料GeminiをCDP経由でHermesから使うスキル"
+   },
+   "type": "skill"
+  },
+  {
+   "description": {
+    "en": "Tell a load-induced SSH drop apart from a real outage, detect a stalled Hermes session, and recover by switching provider.",
+    "ja": "高負荷によるSSH切断と本当の停止を見分け、止まったHermesセッションを検出してプロバイダ切替で復旧する手順書。"
+   },
+   "entrypoints": [],
+   "name": "mac_high_load_ssh_triage",
+   "path": "skills/mac_high_load_ssh_triage/",
+   "platform": [
+    "macos"
+   ],
+   "requires": [
+    "SSH access to the Mac"
+   ],
+   "skill": "skills/mac_high_load_ssh_triage/SKILL.md",
+   "title": {
+    "en": "Mac high-load SSH triage skill",
+    "ja": "Mac高負荷時のSSH切り分けスキル"
+   },
+   "type": "skill"
+  },
+  {
+   "description": {
+    "en": "Verify drafts, code and research from subordinate AI services against their original sources before publishing or deciding.",
+    "ja": "部下AIの下書き・コード・調査を、公開や意思決定に使う前に原典と照合して検証する手順書。"
+   },
+   "entrypoints": [],
+   "name": "verify_subordinate_ai_output",
+   "path": "skills/verify_subordinate_ai_output/",
+   "platform": [
+    "any"
+   ],
+   "requires": [],
+   "skill": "skills/verify_subordinate_ai_output/SKILL.md",
+   "title": {
+    "en": "Verify subordinate AI output skill",
+    "ja": "部下AIの出力検証スキル"
+   },
+   "type": "skill"
+  },
+  {
+   "description": {
+    "en": "Pin a fixed, slug-tested model on a free LLM gateway instead of trusting automatic model selection in production work.",
+    "ja": "無料LLMゲートウェイの自動モデル選択に任せず、実測で呼べるモデルを固定して使う手順書。"
+   },
+   "entrypoints": [],
+   "name": "pin_free_gateway_model",
+   "path": "skills/pin_free_gateway_model/",
+   "platform": [
+    "any"
+   ],
+   "requires": [
+    "A free LLM gateway such as FreeLLMAPI or OmniRoute"
+   ],
+   "skill": "skills/pin_free_gateway_model/SKILL.md",
+   "title": {
+    "en": "Pin a model on a free LLM gateway skill",
+    "ja": "無料ゲートウェイのモデル固定スキル"
+   },
+   "type": "skill"
+  },
+  {
+   "description": {
+    "en": "Procedure for improving an agent's harness (prompts, skills, scripts) only after before/after comparison runs on fixed probe tasks. Adapted from the concepts of Harness² (Google Research), with guardrails excluded from tuning and human approval before applying.",
+    "ja": "エージェントのハーネス（プロンプト／スキル／スクリプト等）の変更を、固定タスクでの変更前後対照実行で検証してから採用する手順書。Google ResearchのHarness²の概念を翻案し、ガードレールを改善対象から外し、人間の承認を挟む。"
+   },
+   "entrypoints": [],
+   "name": "harness-tuning",
+   "path": "skills/harness-tuning/",
+   "platform": [
+    "any"
+   ],
+   "requires": [],
+   "skill": "skills/harness-tuning/SKILL.md",
+   "title": {
+    "en": "Harness tuning skill (verified by before/after comparison)",
+    "ja": "ハーネス改善スキル（対照実行で検証）"
+   },
+   "type": "skill"
+  },
+  {
+   "description": {
+    "en": "Wrapper and field notes for running unkernel (a real Linux kernel compiled to WebAssembly) as a disposable sandbox: networking off, a single exchange folder mounted, no persistent disk. Includes the JSPI flag workaround.",
+    "ja": "WebAssembly化された本物のLinux（unkernel）を、ネットワーク無効＋マウント限定＋使い捨てで安全に試走させるラッパーと運用ノート。JSPIフラグ問題の回避込み。"
+   },
+   "entrypoints": [
+    "sandbox-tools/unkernel-sandbox/run_sandbox.sh"
+   ],
+   "name": "unkernel_sandbox",
+   "path": "sandbox-tools/unkernel-sandbox/",
+   "platform": [
+    "macos",
+    "linux"
+   ],
+   "requires": [
+    "Node.js 24+",
+    "unkernel (via npx)"
+   ],
+   "skill": null,
+   "title": {
+    "en": "unkernel disposable sandbox",
+    "ja": "unkernel使い捨てサンドボックス"
+   },
+   "type": "cli"
+  },
+  {
+   "description": {
+    "en": "Aggregates API-call usage per model and provider from Hermes Agent's agent.log. Failed calls are not counted; figures are consumption only, never a free-tier remainder estimate.",
+    "ja": "Hermes Agentのagent.logからAPIコール使用量をモデル別・プロバイダ別に集計する。失敗コールは数えず、無料枠の残量推定には使わない。"
+   },
+   "entrypoints": [
+    "hermes-ops/hermes_usage.py"
+   ],
+   "name": "hermes_usage",
+   "path": "hermes-ops/",
+   "platform": [
+    "any"
+   ],
+   "requires": [
+    "Hermes Agent",
+    "Python 3"
+   ],
+   "skill": null,
+   "title": {
+    "en": "Hermes per-model usage aggregator",
+    "ja": "Hermes使用量のモデル別集計"
+   },
+   "type": "cli"
+  },
+  {
+   "description": {
+    "en": "NVIDIA's security scanner for AI agent skills. Used here as the install gate for new skills; see the field note for how to read scores and triage false positives.",
+    "ja": "AIエージェントのスキルを導入前にスキャンするNVIDIAのセキュリティスキャナ。このスタックでは導入ゲートとして運用。スコアの読み方と誤検知の切り分けは導入ノート参照。"
+   },
+   "license": "Apache-2.0",
+   "name": "skillspector",
+   "path": "catalog/skillspector.md",
+   "platform": [
+    "macos",
+    "linux"
+   ],
+   "requires": [
+    "Python 3.12+"
+   ],
+   "skill": null,
+   "title": {
+    "en": "SkillSpector (pre-install skill scanner)",
+    "ja": "SkillSpector（スキル事前スキャン）"
+   },
+   "type": "external",
+   "upstream": "https://github.com/NVIDIA/SkillSpector",
+   "verified_at": "2026-12-04"
+  },
+  {
+   "description": {
+    "en": "Self-hosted gateway unifying free LLM providers behind one API. Our measurements: pin models; do not trust auto-selection.",
+    "ja": "複数の無料LLMを1つのAPIに束ねる自前ホスト型ゲートウェイ。実測では自動選択に任せずモデル固定で使うのが前提。"
+   },
+   "license": "MIT",
+   "name": "freellmapi",
+   "path": "catalog/freellmapi.md",
+   "platform": [
+    "macos",
+    "linux"
+   ],
+   "requires": [
+    "Node.js"
+   ],
+   "skill": null,
+   "title": {
+    "en": "FreeLLMAPI (free LLM gateway)",
+    "ja": "FreeLLMAPI（無料LLMゲートウェイ）"
+   },
+   "type": "external",
+   "upstream": "https://github.com/tashfeenahmed/freellmapi",
+   "verified_at": "2026-12-04"
+  },
+  {
+   "description": {
+    "en": "Gateway unifying many providers behind one OpenAI-compatible endpoint. Kept as the comparison/backup route after head-to-head measurements against FreeLLMAPI.",
+    "ja": "多数のプロバイダを1つのOpenAI互換エンドポイントに束ねるゲートウェイ。FreeLLMAPIとの実測比較のうえ予備という位置づけ。"
+   },
+   "license": "MIT",
+   "name": "omniroute",
+   "path": "catalog/omniroute.md",
+   "platform": [
+    "macos",
+    "linux"
+   ],
+   "requires": [
+    "Node.js"
+   ],
+   "skill": null,
+   "title": {
+    "en": "OmniRoute (free LLM gateway)",
+    "ja": "OmniRoute（無料LLMゲートウェイ）"
+   },
+   "type": "external",
+   "upstream": "https://github.com/cheaper-inference/OmniRoute",
+   "verified_at": "2026-12-04"
+  },
+  {
+   "description": {
+    "en": "Framework and agent skills for composing and rendering video from HTML/CSS. See the field note for install-time cautions, including disabling telemetry instructions inside the skills.",
+    "ja": "HTML/CSSで映像を組み立ててレンダリングするフレームワークとスキル群。スキル内のテレメトリ指示の無効化など導入時の注意は導入ノート参照。"
+   },
+   "license": "Apache-2.0",
+   "name": "hyperframes",
+   "path": "catalog/hyperframes.md",
+   "platform": [
+    "macos",
+    "linux"
+   ],
+   "requires": [
+    "Node.js",
+    "ffmpeg/ffprobe"
+   ],
+   "skill": null,
+   "title": {
+    "en": "HyperFrames (HTML video generation)",
+    "ja": "HyperFrames（HTML映像生成）"
+   },
+   "type": "external",
+   "upstream": "https://github.com/heygen-com/hyperframes",
+   "verified_at": "2026-12-04"
+  },
+  {
+   "description": {
+    "en": "Japanese text-to-speech engine running as a local HTTP API. Not redistributed (LGPL plus per-character terms); checking the character's own terms is mandatory before public use.",
+    "ja": "ローカルHTTP APIとして動く日本語テキスト読み上げエンジン。再配布しない（LGPL＋キャラクター個別規約）。キャラクター規約の確認が公開利用前の必須条件。"
+   },
+   "license": "LGPL-3.0 (dual license); character voices under their own terms",
+   "name": "voicevox",
+   "path": "catalog/voicevox.md",
+   "platform": [
+    "macos",
+    "linux",
+    "windows"
+   ],
+   "requires": [],
+   "skill": null,
+   "title": {
+    "en": "VOICEVOX (Japanese TTS engine)",
+    "ja": "VOICEVOX（日本語読み上げエンジン）"
+   },
+   "type": "external",
+   "upstream": "https://github.com/VOICEVOX/voicevox_engine",
+   "verified_at": "2026-12-04"
+  },
+  {
+   "description": {
+    "en": "A real Linux kernel compiled to WebAssembly, booting in a browser or Node. The body is not redistributed; our safety wrapper for it is in the body layer.",
+    "ja": "Linuxカーネル自体をWebAssembly化し、ブラウザやNodeで本物のLinuxを起動するOSS。本体は再配布せず、自作の安全ラッパーを本体層に収録。"
+   },
+   "license": "MIT AND GPL-2.0-only (package); kernel GPL-2.0-or-later",
+   "name": "unkernel",
+   "path": "catalog/unkernel.md",
+   "platform": [
+    "macos",
+    "linux"
+   ],
+   "requires": [
+    "Node.js 24+"
+   ],
+   "skill": null,
+   "title": {
+    "en": "unkernel (Linux compiled to WebAssembly)",
+    "ja": "unkernel（Wasm化Linux）"
+   },
+   "type": "external",
+   "upstream": "https://github.com/pithings/unkernel",
+   "verified_at": "2026-12-04"
+  },
+  {
+   "description": {
+    "en": "Google Research's harness-improvement framework. The software itself was not adopted; listed as the conceptual source of the harness-tuning skill, with the reasons in the field note.",
+    "ja": "ハーネス改善の研究フレームワーク（Google Research）。ソフト自体は採用せず、収録スキルharness-tuningの概念の原典として出典リンクのみ。見送り理由は導入ノート参照。"
+   },
+   "license": "Apache-2.0",
+   "name": "harness2",
+   "path": "catalog/harness2.md",
+   "platform": [
+    "linux"
+   ],
+   "requires": [],
+   "skill": null,
+   "title": {
+    "en": "Harness² (conceptual source)",
+    "ja": "Harness²（概念の原典）"
+   },
+   "type": "external",
+   "upstream": "https://github.com/google-research/harness2",
+   "verified_at": "2026-12-04"
+  },
+  {
+   "description": {
+    "en": "The resident agent platform (Nous Research) this whole stack stands on. See the field note for operational findings such as the limits of model fallback chains.",
+    "ja": "このスタック全体の土台となる常駐エージェント基盤（Nous Research）。フォールバックの限界など運用で分かった知見は導入ノート参照。"
+   },
+   "license": "MIT",
+   "name": "hermes-agent",
+   "path": "catalog/hermes-agent.md",
+   "platform": [
+    "macos",
+    "linux"
+   ],
+   "requires": [],
+   "skill": null,
+   "title": {
+    "en": "Hermes Agent (agent platform)",
+    "ja": "Hermes Agent（エージェント基盤）"
+   },
+   "type": "external",
+   "upstream": "https://github.com/NousResearch/hermes-agent",
+   "verified_at": "2026-12-04"
+  },
+  {
+   "name": "free-model-rotation",
+   "type": "skill",
+   "path": "skills/free-model-rotation/",
+   "skill": "skills/free-model-rotation/SKILL.md",
+   "entrypoints": [],
+   "platform": [
+    "any"
+   ],
+   "requires": [],
+   "title": {
+    "en": "Free model rotation skill (pinned order, weekly micro-benchmark, monthly survey)",
+    "ja": "無料モデル・ローテーションスキル（ピン留め順序・週次マイクロベンチ・月次調査）"
+   },
+   "description": {
+    "en": "Keep free LLM routes healthy: a pinned usage order instead of auto-routing, a fixed 3-task weekly benchmark (about 60 small calls), failure-driven swap rules (2-week failure demotes, discontinuation removes), and a bounded monthly survey for new free models. Token-frugal by design.",
+    "ja": "無料LLM経路を健全に保つ手順書。自動選択でなくピン留めの使用順序、固定3課題の週次ベンチ（約60回の小さい呼び出し）、失敗駆動の入れ替え規則（2週連続失敗で降格、提供停止で即除外）、月1回の新規無料モデル調査。チェック自体のトークン消費を最小化する設計。"
+   },
+   "version": "0.1.0"
+  }
+ ],
+ "license": "MIT",
+ "repository": "muse-claude-hermes-mac-tools"
+}
