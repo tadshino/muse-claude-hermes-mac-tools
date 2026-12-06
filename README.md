@@ -32,7 +32,7 @@ note連載「[Muse × Hermes × Mac — 無料枠で『自分のAIスタッフ�
 - 詳しくは [fm-tools/README.md](fm-tools/README.md)
 
 ### skills/ — AIエージェント向けスキル文書（SKILL.md形式）
-各社のAIエージェント（Muse、Claude Code、Hermes Agent 等）がそのまま読んで使える手順書です。人間が読んでも手順書として使えます。全6本の一覧は [catalog.json](catalog.json) を参照してください。今回追加の `harness-tuning` は、ハーネス（プロンプト／スキル／スクリプト等）の変更を固定タスクでの変更前後対照実行で検証する手順書で、出自と帰属は同フォルダの ATTRIBUTION.md にあります。
+各社のAIエージェント（Muse、Claude Code、Hermes Agent 等）がそのまま読んで使える手順書です。人間が読んでも手順書として使えます。全7本の一覧は [catalog.json](catalog.json) を参照してください。なお `free-model-rotation` は、単独リポジトリ [free-model-rotation-skill-for-ai-agents](https://github.com/tadshino/free-model-rotation-skill-for-ai-agents) でも配布しています（使用順序表のテンプレート付き）。今回追加の `harness-tuning` は、ハーネス（プロンプト／スキル／スクリプト等）の変更を固定タスクでの変更前後対照実行で検証する手順書で、出自と帰属は同フォルダの ATTRIBUTION.md にあります。
 
 ### sandbox-tools/ — 隔離実行のための道具
 - `unkernel-sandbox/` — WebAssembly化された本物のLinux（unkernel）を、ネットワーク無効＋マウント限定＋使い捨てで試走させるラッパー `run_sandbox.sh` と運用ノート。unkernel本体は含みません（入手は上流から）。

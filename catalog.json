@@ -432,7 +432,8 @@
     "en": "Keep free LLM routes healthy: a pinned usage order instead of auto-routing, a fixed 3-task weekly benchmark (about 60 small calls), failure-driven swap rules (2-week failure demotes, discontinuation removes), and a bounded monthly survey for new free models. Token-frugal by design.",
     "ja": "無料LLM経路を健全に保つ手順書。自動選択でなくピン留めの使用順序、固定3課題の週次ベンチ（約60回の小さい呼び出し）、失敗駆動の入れ替え規則（2週連続失敗で降格、提供停止で即除外）、月1回の新規無料モデル調査。チェック自体のトークン消費を最小化する設計。"
    },
-   "version": "0.1.0"
+   "version": "0.1.0",
+   "standalone": "https://github.com/tadshino/free-model-rotation-skill-for-ai-agents"
   }
  ],
  "license": "MIT",
