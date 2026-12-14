@@ -20,6 +20,10 @@ note連載「[Muse × Hermes × Mac — 無料枠で『自分のAIスタッフ�
 | 無料LLMゲートウェイでモデルの自動選択に失敗させたくない | [スキル: pin_free_gateway_model](skills/pin_free_gateway_model/SKILL.md) |
 | LINE for Macへ遠隔で確実に投稿したい | [スキル: line_mac_posting](skills/line_mac_posting/SKILL.md)（投稿キット本体は第2弾で公開予定） |
 | エージェントの改善（プロンプトやスキルの変更）を、印象でなく対照実行で確かめてから採用したい | [スキル: harness-tuning](skills/harness-tuning/SKILL.md) |
+| 指示を受けるたび、持っているスキル・道具・外部資源・委任先を棚卸しして動員計画を立てたい | [スキル: capability-mobilization](skills/capability-mobilization/SKILL.ja.md)（[English](skills/capability-mobilization/SKILL.md)） |
+| 部下AIの「完了しました」を鵜呑みにせず、成果物ファイルで完了を証明させたい | [スキル: hermes-deliverable-safety](skills/hermes-deliverable-safety/SKILL.ja.md)（[English](skills/hermes-deliverable-safety/SKILL.md)） |
+| 広告やPR投稿で見つけたサービスを、宣伝文句でなく一次情報で検証したい | [スキル: service-diligence](skills/service-diligence/SKILL.ja.md)（[English](skills/service-diligence/SKILL.md)） |
+| スライドを作るたび、表現レベルを前回より上げたい（全スライド目視確認ゲート付き） | [スキル: slide-design-excellence](skills/slide-design-excellence/SKILL.ja.md)（[English](skills/slide-design-excellence/SKILL.md)） |
 | 信頼できないコードやスキルを、ネットワーク無効の使い捨てLinuxで試走させたい | [unkernel-sandbox](sandbox-tools/unkernel-sandbox/) |
 | Hermesが実際にどのモデルをどれだけ使ったか、ログから集計したい | [hermes_usage](hermes-ops/) |
 | このセット全体（土台・ゲートウェイ・検証・隔離・制作・運用）の構成を見たい | [STACK.md（便利セット構成案内）](STACK.md) |
@@ -32,7 +36,7 @@ note連載「[Muse × Hermes × Mac — 無料枠で『自分のAIスタッフ�
 - 詳しくは [fm-tools/README.md](fm-tools/README.md)
 
 ### skills/ — AIエージェント向けスキル文書（SKILL.md形式）
-各社のAIエージェント（Muse、Claude Code、Hermes Agent 等）がそのまま読んで使える手順書です。人間が読んでも手順書として使えます。全7本の一覧は [catalog.json](catalog.json) を参照してください。なお `free-model-rotation` は、単独リポジトリ [free-model-rotation-skill-for-ai-agents](https://github.com/tadshino/free-model-rotation-skill-for-ai-agents) でも配布しています（使用順序表のテンプレート付き）。今回追加の `harness-tuning` は、ハーネス（プロンプト／スキル／スクリプト等）の変更を固定タスクでの変更前後対照実行で検証する手順書で、出自と帰属は同フォルダの ATTRIBUTION.md にあります。
+各社のAIエージェント（Muse、Claude Code、Hermes Agent 等）がそのまま読んで使える手順書です。人間が読んでも手順書として使えます。全11本の一覧は [catalog.json](catalog.json) を参照してください。なお `free-model-rotation` は、単独リポジトリ [free-model-rotation-skill-for-ai-agents](https://github.com/tadshino/free-model-rotation-skill-for-ai-agents) でも配布しています（使用順序表のテンプレート付き）。`harness-tuning` は、ハーネス（プロンプト／スキル／スクリプト等）の変更を固定タスクでの変更前後対照実行で検証する手順書で、出自と帰属は同フォルダの ATTRIBUTION.md にあります。今回追加の4本（`capability-mobilization`、`hermes-deliverable-safety`、`service-diligence`、`slide-design-excellence`）は日英併記で、英語版が SKILL.md、日本語版が SKILL.ja.md です。
 
 ### sandbox-tools/ — 隔離実行のための道具
 - `unkernel-sandbox/` — WebAssembly化された本物のLinux（unkernel）を、ネットワーク無効＋マウント限定＋使い捨てで試走させるラッパー `run_sandbox.sh` と運用ノート。unkernel本体は含みません（入手は上流から）。

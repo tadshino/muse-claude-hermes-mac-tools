@@ -20,6 +20,10 @@ This repository accompanies the Japanese note series "[Muse × Hermes × Mac —
 | Stop a free LLM gateway's automatic model selection from ruining a result | [Skill: pin_free_gateway_model](skills/pin_free_gateway_model/SKILL.md) |
 | Post reliably to LINE for Mac from a remote machine | [Skill: line_mac_posting](skills/line_mac_posting/SKILL.md) (posting kit itself planned for a follow-up release) |
 | Verify an agent improvement (prompt/skill change) by comparison runs, not by impression, before adopting it | [Skill: harness-tuning](skills/harness-tuning/SKILL.md) |
+| On every instruction, inventory owned skills, tools, external resources and delegates, then plan the mobilization | [Skill: capability-mobilization](skills/capability-mobilization/SKILL.md) ([Japanese](skills/capability-mobilization/SKILL.ja.md)) |
+| Never take a subordinate AI's "done" at face value — prove completion by the deliverable file | [Skill: hermes-deliverable-safety](skills/hermes-deliverable-safety/SKILL.md) ([Japanese](skills/hermes-deliverable-safety/SKILL.ja.md)) |
+| Verify a service found in ads or PR posts against primary sources, not marketing claims | [Skill: service-diligence](skills/service-diligence/SKILL.md) ([Japanese](skills/service-diligence/SKILL.ja.md)) |
+| Raise the visual expression level of every slide you make (with a full-slide visual verification gate) | [Skill: slide-design-excellence](skills/slide-design-excellence/SKILL.md) ([Japanese](skills/slide-design-excellence/SKILL.ja.md)) |
 | Trial-run untrusted code or skills in a disposable, network-off Linux | [unkernel-sandbox](sandbox-tools/unkernel-sandbox/) |
 | Aggregate which models Hermes actually used, and how much, from its log | [hermes_usage](hermes-ops/) |
 | See the whole set (platform, gateways, verification, isolation, media, ops) at a glance | [STACK.md (stack overview)](STACK.md) |
@@ -32,7 +36,7 @@ This repository accompanies the Japanese note series "[Muse × Hermes × Mac —
 - See [fm-tools/README.md](fm-tools/README.md)
 
 ### skills/ — Agent skills in SKILL.md format
-Procedures written so that AI agents (Muse, Claude Code, Hermes Agent, and others) can read and follow them directly; humans can use them as runbooks too. See [catalog.json](catalog.json) for the full list of six skills. The newest, `harness-tuning`, verifies harness changes (prompts, skills, scripts) with before/after comparison runs on fixed probe tasks; its provenance and attribution are in the ATTRIBUTION.md next to it.
+Procedures written so that AI agents (Muse, Claude Code, Hermes Agent, and others) can read and follow them directly; humans can use them as runbooks too. See [catalog.json](catalog.json) for the full list of eleven skills. `harness-tuning` verifies harness changes (prompts, skills, scripts) with before/after comparison runs on fixed probe tasks; its provenance and attribution are in the ATTRIBUTION.md next to it. The four newest skills (`capability-mobilization`, `hermes-deliverable-safety`, `service-diligence`, `slide-design-excellence`) are bilingual: SKILL.md is English, SKILL.ja.md is Japanese.
 
 ### sandbox-tools/ — Isolation tools
 - `unkernel-sandbox/` — A wrapper (`run_sandbox.sh`) and field notes for running unkernel (a real Linux kernel compiled to WebAssembly) as a disposable sandbox: networking off, one exchange folder mounted, no persistent disk. The unkernel body is not included; get it from upstream.

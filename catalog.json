@@ -415,25 +415,105 @@
    "verified_at": "2026-12-04"
   },
   {
-   "name": "free-model-rotation",
-   "type": "skill",
-   "path": "skills/free-model-rotation/",
-   "skill": "skills/free-model-rotation/SKILL.md",
-   "entrypoints": [],
-   "platform": [
-    "any"
-   ],
-   "requires": [],
-   "title": {
-    "en": "Free model rotation skill (pinned order, weekly micro-benchmark, monthly survey)",
-    "ja": "無料モデル・ローテーションスキル（ピン留め順序・週次マイクロベンチ・月次調査）"
-   },
    "description": {
     "en": "Keep free LLM routes healthy: a pinned usage order instead of auto-routing, a fixed 3-task weekly benchmark (about 60 small calls), failure-driven swap rules (2-week failure demotes, discontinuation removes), and a bounded monthly survey for new free models. Token-frugal by design.",
     "ja": "無料LLM経路を健全に保つ手順書。自動選択でなくピン留めの使用順序、固定3課題の週次ベンチ（約60回の小さい呼び出し）、失敗駆動の入れ替え規則（2週連続失敗で降格、提供停止で即除外）、月1回の新規無料モデル調査。チェック自体のトークン消費を最小化する設計。"
    },
-   "version": "0.1.0",
-   "standalone": "https://github.com/tadshino/free-model-rotation-skill-for-ai-agents"
+   "entrypoints": [],
+   "name": "free-model-rotation",
+   "path": "skills/free-model-rotation/",
+   "platform": [
+    "any"
+   ],
+   "requires": [],
+   "skill": "skills/free-model-rotation/SKILL.md",
+   "standalone": "https://github.com/tadshino/free-model-rotation-skill-for-ai-agents",
+   "title": {
+    "en": "Free model rotation skill (pinned order, weekly micro-benchmark, monthly survey)",
+    "ja": "無料モデル・ローテーションスキル（ピン留め順序・週次マイクロベンチ・月次調査）"
+   },
+   "type": "skill",
+   "version": "0.1.0"
+  },
+  {
+   "description": {
+    "en": "On receiving an instruction, inventory five categories (owned skills, internal tools, knowledge/memory, external resources, delegates), formulate a mobilization plan, execute, then connect retrospective and improvement proposals to a weekly review. Bilingual: SKILL.md (English) and SKILL.ja.md (Japanese).",
+    "ja": "指示を受けるたび、保有スキル・内部ツール・知識／記憶・外部資源・委任先の5分類を棚卸しし、動員計画を立てて実行し、振り返りと改善提案を週次レビューへつなげる手順書。日英併記（SKILL.md＝英語版、SKILL.ja.md＝日本語版）。"
+   },
+   "entrypoints": [],
+   "name": "capability-mobilization",
+   "path": "skills/capability-mobilization/",
+   "platform": [
+    "any"
+   ],
+   "requires": [],
+   "skill": "skills/capability-mobilization/SKILL.md",
+   "skill_ja": "skills/capability-mobilization/SKILL.ja.md",
+   "title": {
+    "en": "Capability mobilization routine skill",
+    "ja": "能力動員ルーチンスキル"
+   },
+   "type": "skill"
+  },
+  {
+   "description": {
+    "en": "Gate skill preventing divergence between a subordinate AI's self-reported \"done\" and the actual deliverable: completion requires the deliverable file's existence, growth beyond skeleton, and completion marker. Records proven failure patterns. Bilingual: SKILL.md (English) and SKILL.ja.md (Japanese).",
+    "ja": "部下AIの自己申告「完了」と実際の成果物の乖離を防ぐゲート。完了の証拠は成果物ファイルの存在・骨格からの成長・完了マーカーの3点。実証済みの失敗パターンと対策を収録。日英併記（SKILL.md＝英語版、SKILL.ja.md＝日本語版）。"
+   },
+   "entrypoints": [],
+   "name": "hermes-deliverable-safety",
+   "path": "skills/hermes-deliverable-safety/",
+   "platform": [
+    "any"
+   ],
+   "requires": [],
+   "skill": "skills/hermes-deliverable-safety/SKILL.md",
+   "skill_ja": "skills/hermes-deliverable-safety/SKILL.ja.md",
+   "title": {
+    "en": "Hermes deliverable safety skill",
+    "ja": "Hermes成果物安全スキル"
+   },
+   "type": "skill"
+  },
+  {
+   "description": {
+    "en": "Standard procedure to verify services found in ads, Reels and PR posts against primary sources: claim ledgering, official source cross-check, GitHub artifact verification, OSS source review, operator/pricing confirmation, competitor mapping and scoring. Bilingual: SKILL.md (English) and SKILL.ja.md (Japanese).",
+    "ja": "広告・Reels・PR投稿で見つけたサービスを宣伝文句でなく一次情報で検証する標準手順。主張台帳化、公式情報との照合、GitHub実物確認、OSSソース確認、運営・料金確認、競合マップ、評点。日英併記（SKILL.md＝英語版、SKILL.ja.md＝日本語版）。"
+   },
+   "entrypoints": [],
+   "name": "service-diligence",
+   "path": "skills/service-diligence/",
+   "platform": [
+    "any"
+   ],
+   "requires": [],
+   "skill": "skills/service-diligence/SKILL.md",
+   "skill_ja": "skills/service-diligence/SKILL.ja.md",
+   "title": {
+    "en": "Service diligence skill (verification & competitor research)",
+    "ja": "サービス真贋・競合調査スキル"
+   },
+   "type": "skill"
+  },
+  {
+   "description": {
+    "en": "Design standard to raise the visual expression level of every slide: StylePlan-based design system, cover hero image, palette color charts, type hierarchy, whitespace/grid, infographics, and a full-slide visual verification gate after rendering. Bilingual: SKILL.md (English) and SKILL.ja.md (Japanese).",
+    "ja": "スライド作成の表現レベルを毎回高める設計基準。StylePlanによるデザインシステム確定、表紙ヒーロー画像、パレット色チャート、書体階層、余白とグリッド、インフォグラフィック、レンダリング後の全スライド目視確認ゲート。日英併記（SKILL.md＝英語版、SKILL.ja.md＝日本語版）。"
+   },
+   "entrypoints": [],
+   "name": "slide-design-excellence",
+   "path": "skills/slide-design-excellence/",
+   "platform": [
+    "any"
+   ],
+   "requires": [],
+   "skill": "skills/slide-design-excellence/SKILL.md",
+   "skill_ja": "skills/slide-design-excellence/SKILL.ja.md",
+   "title": {
+    "en": "Slide design excellence skill",
+    "ja": "スライド設計基準スキル"
+   },
+   "type": "skill"
   }
  ],
  "license": "MIT",
