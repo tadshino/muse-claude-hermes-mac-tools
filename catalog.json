@@ -461,14 +461,14 @@
     "ja": "部下AIの自己申告「完了」と実際の成果物の乖離を防ぐゲート。完了の証拠は成果物ファイルの存在・骨格からの成長・完了マーカーの3点。実証済みの失敗パターンと対策を収録。日英併記（SKILL.md＝英語版、SKILL.ja.md＝日本語版）。"
    },
    "entrypoints": [],
-   "name": "hermes-deliverable-safety",
-   "path": "skills/hermes-deliverable-safety/",
+   "name": "deliverable-evidence-gate",
+   "path": "skills/deliverable-evidence-gate/",
    "platform": [
     "any"
    ],
    "requires": [],
-   "skill": "skills/hermes-deliverable-safety/SKILL.md",
-   "skill_ja": "skills/hermes-deliverable-safety/SKILL.ja.md",
+   "skill": "skills/deliverable-evidence-gate/SKILL.md",
+   "skill_ja": "skills/deliverable-evidence-gate/SKILL.ja.md",
    "title": {
     "en": "Hermes deliverable safety skill",
     "ja": "Hermes成果物安全スキル"
